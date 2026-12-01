@@ -1,6 +1,6 @@
 # LMS Main Service
 
-Основной сервис LMS-системы BITLAB ACADEMY. Отвечает за курсы, главы и уроки.
+Основной сервис LMS-системы BITLAB ACADEMY. Отвечает за курсы, главы и уроки
 
 ## Стек
 
@@ -78,11 +78,11 @@ migrations         - миграции Goose (схема + данные)
 docs               - Swagger (генерируется)
 ```
 
-Запрос проходит так: `Handler -> Service -> Repository -> DB` и обратно через DTO в JSON.
+Запрос проходит так: `Handler -> Service -> Repository -> DB` и обратно через DTO в JSON
 
 ## Миграции
 
-Миграции лежат в `migrations/` и встроены в бинарник через `embed`, при старте приложения выполняется `goose up`.
+Миграции лежат в `migrations/` и встроены в бинарник через `embed`, при старте приложения выполняется `goose up`
 Вручную их можно запустить через CLI:
 
 ```bash
@@ -98,7 +98,7 @@ goose -dir migrations -s create add_something sql
 
 ## Логирование
 
-Используется logrus, уровень задается через `LOG_LEVEL`.
+Используется logrus, уровень задается через `LOG_LEVEL`
 
 - `INFO` - общие действия ("Creating new lesson", "Updating course"), все POST/PUT/DELETE запросы
 - `DEBUG` - детали созданного/измененного объекта

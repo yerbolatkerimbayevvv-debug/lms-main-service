@@ -14,33 +14,19 @@
 
 ## Запуск
 
-
-
 ```bash
 docker compose up -d
 ```
 
-Compose скачает образ `yerbolatkerimbayev/lms-main-service` с Docker Hub, поднимет PostgreSQL,
-применит миграции и заполнит базу данными (3 курса, 9 глав, 21 урок).
-
 - API: http://localhost:8080/api/v1
 - Swagger: http://localhost:8080/swagger/index.html
-- Health check: http://localhost:8080/health
 
-Собрать образ из исходников:
-
-```bash
-docker compose up -d --build
-```
-
-### Локально без Docker для сервиса
+Локальный запуск:
 
 ```bash
 docker compose up -d postgres
 go run ./cmd/app
 ```
-
-Настройки берутся из переменных окружения, значения по умолчанию есть в `.env.example`.
 
 ## API
 

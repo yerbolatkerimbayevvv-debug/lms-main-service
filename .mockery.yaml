@@ -1,0 +1,15 @@
+with-expecter: false
+disable-version-string: true
+resolve-type-alias: false
+issue-845-fix: true
+dir: "{{.InterfaceDir}}/mocks"
+outpkg: mocks
+mockname: "{{.InterfaceName}}"
+filename: "{{.InterfaceName | snakecase}}.go"
+packages:
+  github.com/yerbolatkerimbayevvv-debug/lms-main-service/internal/repository:
+    config:
+      all: true
+  github.com/yerbolatkerimbayevvv-debug/lms-main-service/internal/service:
+    config:
+      all: true

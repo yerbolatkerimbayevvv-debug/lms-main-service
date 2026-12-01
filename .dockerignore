@@ -1,0 +1,10 @@
+.git
+.gitignore
+.idea
+.vscode
+.env
+*.exe
+*.md
+check.cmd
+check.log
+docker-compose.yml

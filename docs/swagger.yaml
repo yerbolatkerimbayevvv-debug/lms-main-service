@@ -1,0 +1,658 @@
+basePath: /api/v1
+definitions:
+  dto.ChapterRequest:
+    properties:
+      course_id:
+        example: 1
+        type: integer
+      description:
+        example: Conditions and loops in Go
+        type: string
+      name:
+        example: Control Structures
+        maxLength: 255
+        type: string
+      order:
+        example: 3
+        minimum: 0
+        type: integer
+    required:
+    - course_id
+    - name
+    type: object
+  dto.ChapterResponse:
+    properties:
+      course_id:
+        example: 1
+        type: integer
+      created_at:
+        type: string
+      description:
+        example: Conditions and loops in Go
+        type: string
+      id:
+        example: 3
+        type: integer
+      name:
+        example: Control Structures
+        type: string
+      order:
+        example: 3
+        type: integer
+      updated_at:
+        type: string
+    type: object
+  dto.CourseRequest:
+    properties:
+      description:
+        example: Backend development with Go from scratch
+        type: string
+      name:
+        example: Golang Developer
+        maxLength: 255
+        type: string
+    required:
+    - name
+    type: object
+  dto.CourseResponse:
+    properties:
+      created_at:
+        type: string
+      description:
+        example: Backend development with Go from scratch
+        type: string
+      id:
+        example: 1
+        type: integer
+      name:
+        example: Golang Developer
+        type: string
+      updated_at:
+        type: string
+    type: object
+  dto.ErrorResponse:
+    properties:
+      error:
+        example: Not Found
+        type: string
+      message:
+        example: course with id 15 not found
+        type: string
+      path:
+        example: /api/v1/courses/15
+        type: string
+      status:
+        example: 404
+        type: integer
+      timestamp:
+        type: string
+    type: object
+  dto.LessonRequest:
+    properties:
+      chapter_id:
+        example: 3
+        type: integer
+      content:
+        example: <p>The if statement runs a block of code only when a condition is
+          true.</p>
+        type: string
+      description:
+        example: How to branch a program with if, else if and else
+        type: string
+      name:
+        example: If-else Statement in Golang
+        maxLength: 255
+        type: string
+      order:
+        example: 1
+        minimum: 0
+        type: integer
+    required:
+    - chapter_id
+    - name
+    type: object
+  dto.LessonResponse:
+    properties:
+      chapter_id:
+        example: 3
+        type: integer
+      content:
+        example: <p>The if statement runs a block of code only when a condition is
+          true.</p>
+        type: string
+      created_at:
+        type: string
+      description:
+        example: How to branch a program with if, else if and else
+        type: string
+      id:
+        example: 7
+        type: integer
+      name:
+        example: If-else Statement in Golang
+        type: string
+      order:
+        example: 1
+        type: integer
+      updated_at:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Main service of BITLAB ACADEMY LMS. Manages courses, chapters and lessons.
+  title: LMS Main Service API
+  version: "1.0"
+paths:
+  /chapters:
+    get:
+      description: Returns all chapters
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.ChapterResponse'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: List chapters
+      tags:
+      - chapters
+    post:
+      consumes:
+      - application/json
+      description: Creates a new chapter inside of a course
+      parameters:
+      - description: Chapter data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChapterRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.ChapterResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Course not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Create chapter
+      tags:
+      - chapters
+  /chapters/{id}:
+    delete:
+      description: Deletes the chapter together with its lessons
+      parameters:
+      - description: Chapter ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Chapter not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Delete chapter
+      tags:
+      - chapters
+    get:
+      description: Returns one chapter
+      parameters:
+      - description: Chapter ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ChapterResponse'
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Chapter not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Get chapter by id
+      tags:
+      - chapters
+    put:
+      consumes:
+      - application/json
+      description: Updates the chapter, it can also be moved to another course
+      parameters:
+      - description: Chapter ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Chapter data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChapterRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.ChapterResponse'
+        "400":
+          description: Invalid id or request body
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Chapter or course not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Update chapter
+      tags:
+      - chapters
+  /chapters/{id}/lessons:
+    get:
+      description: Returns lessons of the chapter sorted by order
+      parameters:
+      - description: Chapter ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.LessonResponse'
+            type: array
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Chapter not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: List lessons of a chapter
+      tags:
+      - lessons
+  /courses:
+    get:
+      description: Returns all courses
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.CourseResponse'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: List courses
+      tags:
+      - courses
+    post:
+      consumes:
+      - application/json
+      description: Creates a new course
+      parameters:
+      - description: Course data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CourseRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.CourseResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Create course
+      tags:
+      - courses
+  /courses/{id}:
+    delete:
+      description: Deletes the course together with its chapters and lessons
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Course not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Delete course
+      tags:
+      - courses
+    get:
+      description: Returns one course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CourseResponse'
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Course not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Get course by id
+      tags:
+      - courses
+    put:
+      consumes:
+      - application/json
+      description: Updates name and description of the course
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Course data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CourseRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CourseResponse'
+        "400":
+          description: Invalid id or request body
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Course not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Update course
+      tags:
+      - courses
+  /courses/{id}/chapters:
+    get:
+      description: Returns chapters of the course sorted by order
+      parameters:
+      - description: Course ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.ChapterResponse'
+            type: array
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Course not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: List chapters of a course
+      tags:
+      - chapters
+  /lessons:
+    get:
+      description: Returns all lessons
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.LessonResponse'
+            type: array
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: List lessons
+      tags:
+      - lessons
+    post:
+      consumes:
+      - application/json
+      description: Creates a new lesson inside of a chapter
+      parameters:
+      - description: Lesson data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LessonRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/dto.LessonResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Chapter not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Create lesson
+      tags:
+      - lessons
+  /lessons/{id}:
+    delete:
+      description: Deletes the lesson
+      parameters:
+      - description: Lesson ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Lesson not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Delete lesson
+      tags:
+      - lessons
+    get:
+      description: Returns one lesson
+      parameters:
+      - description: Lesson ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LessonResponse'
+        "400":
+          description: Invalid id
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Lesson not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Get lesson by id
+      tags:
+      - lessons
+    put:
+      consumes:
+      - application/json
+      description: Updates the lesson, it can also be moved to another chapter
+      parameters:
+      - description: Lesson ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: Lesson data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LessonRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.LessonResponse'
+        "400":
+          description: Invalid id or request body
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "404":
+          description: Lesson or chapter not found
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/dto.ErrorResponse'
+      summary: Update lesson
+      tags:
+      - lessons
+schemes:
+- http
+swagger: "2.0"

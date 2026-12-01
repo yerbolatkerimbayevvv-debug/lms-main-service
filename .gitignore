@@ -1,0 +1,10 @@
+.env
+*.exe
+/bin/
+/tmp/
+
+.idea/
+.vscode/
+
+check.cmd
+check.log

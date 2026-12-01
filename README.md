@@ -21,12 +21,7 @@ docker compose up -d
 - API: http://localhost:8080/api/v1
 - Swagger: http://localhost:8080/swagger/index.html
 
-Локальный запуск:
 
-```bash
-docker compose up -d postgres
-go run ./cmd/app
-```
 
 ## API
 

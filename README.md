@@ -6,15 +6,15 @@
 
 - Go, Gin
 - GORM + PostgreSQL
-- Goose (миграции, запускаются автоматически при старте)
+- Goose 
 - logrus
-- Swagger (swaggo)
+- Swagger 
 - Testify + Mockery
 - Docker, Docker Compose
 
 ## Запуск
 
-Нужен только Docker.
+
 
 ```bash
 docker compose up -d
